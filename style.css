@@ -1,0 +1,157 @@
+/* ===============================
+   GLOBAL ANIMATIONS & BACKGROUND
+================================ */
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #0c2d5e,
+        #0d377a,
+        #123c8c,
+        #0c2d5e
+    );
+    background-size: 300% 300%;
+    animation: gradientShift 12s ease infinite;
+    color: #ffffff;
+}
+
+/* ===============================
+   HEADINGS
+================================ */
+
+h1, h2, h3 {
+    font-family: 'Helvetica Neue', sans-serif;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+h1 {
+    color: #eaf2f8;
+    border-bottom: 3px solid #4CAF50;
+    padding-bottom: 12px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* ===============================
+   CONTENT CARDS (GLASS EFFECT)
+================================ */
+
+section[data-testid="stVerticalBlock"] {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    animation: fadeIn 0.6s ease forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section[data-testid="stVerticalBlock"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+}
+
+/* ===============================
+   BUTTONS (GLOW + RIPPLE FEEL)
+================================ */
+
+.stButton > button {
+    background: linear-gradient(135deg, #4CAF50, #43a047);
+    color: white;
+    border-radius: 14px;
+    border: none;
+    padding: 12px 28px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.stButton > button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.stButton > button:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.stButton > button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.45);
+}
+
+/* ===============================
+   RADIO & INPUT FIELDS
+================================ */
+
+.stRadio label,
+.stTextInput label {
+    color: #ecf0f1;
+    font-weight: 500;
+}
+
+input, textarea {
+    border-radius: 10px !important;
+    border: none !important;
+    padding: 10px !important;
+    background: rgba(255,255,255,0.9) !important;
+}
+
+/* ===============================
+   INFO / STATUS / JSON BOXES
+================================ */
+
+.stAlert,
+.stJson {
+    background: rgba(255,255,255,0.12) !important;
+    border-radius: 12px !important;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.success-box {
+    padding: 20px;
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+    border-radius: 12px;
+    border-left: 6px solid #28a745;
+    margin: 12px 0;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    animation: fadeIn 0.6s ease forwards;
+}
+
+/* ===============================
+   SCROLLBAR (DESKTOP)
+================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#4CAF50, #2e7d32);
+    border-radius: 10px;
+}
